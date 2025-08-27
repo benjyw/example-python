@@ -5,3 +5,8 @@
 # `python_requirement_library` target. Refer to
 # https://www.pantsbuild.org/docs/python-third-party-dependencies.
 python_requirements(name="reqs")
+
+files(name="library_build_files", sources=["helloworld/**/BUILD"])
+
+python_tests(name="tests", dependencies=[":library_build_files"])
+
