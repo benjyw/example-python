@@ -186,3 +186,33 @@ pants generate-lockfiles --resolve=python-default
 ```
 pants export --resolve=python-default
 ```
+
+## Consume a local fork of a repo
+
+This branch demonstrates consuming a local fork of the `ansicolors` requirement.
+
+To see that the local fork is consumed, make a visible change in the fork, such as:
+
+```
+diff --git a/colors/colors.py b/colors/colors.py
+index 3112497..c5e5307 100644
+--- a/colors/colors.py
++++ b/colors/colors.py
+@@ -149,6 +149,8 @@ magenta = partial(color, fg='magenta')
+ cyan = partial(color, fg='cyan')
+ white = partial(color, fg='white')
+
++green = magenta
++
+ # Style shortcuts
+ bold = partial(color, style='bold')
+ none = partial(color, style='none')
+```
+
+Then `pants run helloworld/main.py` should display the "green" text as magenta.
+However, `pants package helloworld:pex_binary && ./dist/helloworld/pex_binary.pex`
+should display the text as green, since the PEX will embed the external ansicolors
+dist as specified in requirements.txt, and dists built with `pants package helloworld:dist`
+will behave similarly (with the caveat explained in helloworld/BUILD).
+
+See the code diff for details.
